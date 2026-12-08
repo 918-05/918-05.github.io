@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品集 · ASCII 贴纸生成器</title>
+<style>
+  :root {
+    --mint: #a5dcc2;
+    --mint-deep: #6fb99a;
+    --pink: #f4c2d7;
+    --pink-deep: #e49ec6;
+    --ink: #23272d;
+    --ink2: #5a6068;
+    --paper: #fdfdfb;
+    --font-mono: "Courier New", ui-monospace, monospace;
+    --font-hand: "Kaiti SC", "STKaiti", KaiTi, "楷体", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-mono);
+    color: var(--ink);
+    background: linear-gradient(160deg, #a5dcc2 0%, #cbe4d4 30%, #ecd9df 68%, #f4c2d7 100%);
+    background-attachment: fixed;
+    line-height: 1.7;
+    padding-bottom: 80px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 64px 0 40px; text-align: left; }
+  .hero .pill {
+    display: inline-block; border: 2px solid var(--ink); border-radius: 50%;
+    font-size: 11px; letter-spacing: 3px; padding: 8px 24px;
+    background: var(--paper); transform: rotate(-2deg);
+  }
+  .hero h1 {
+    font-size: 44px; line-height: 1.15; letter-spacing: 1px; margin-top: 20px;
+    font-weight: 700;
+  }
+  .hero h1 .cur { color: var(--pink-deep); font-weight: 400; animation: blink 1.1s steps(2,start) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero .sub { font-size: 20px; color: var(--ink); margin-top: 4px; letter-spacing: 4px; font-weight: 700; }
+  .hero .sub .br { color: var(--pink-deep); font-weight: 400; }
+  .hero .cap { font-size: 11px; color: var(--ink2); letter-spacing: 3px; margin-top: 10px; }
+  .meta { margin-top: 26px; display: flex; flex-wrap: wrap; }
+  .meta .m {
+    background: rgba(253,253,251,.85); border: 1.6px dashed var(--ink);
+    padding: 10px 18px; margin: 0 10px 10px 0; font-size: 12px; letter-spacing: 1px;
+  }
+  .meta .m b { font-size: 17px; letter-spacing: 0; }
+  .meta .m .lb { color: var(--ink2); font-size: 10px; letter-spacing: 2px; display: block; }
+  .try-btn {
+    display: inline-block; margin-top: 8px; background: var(--ink); color: var(--paper);
+    border: 2px solid var(--ink); padding: 12px 24px; text-decoration: none;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    box-shadow: 4px 4px 0 var(--pink-deep); transition: transform .15s, box-shadow .15s;
+  }
+  .try-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pink-deep); }
+  .inline-link { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--pink-deep); }
+  .inline-link:hover { background: var(--pink); }
+
+  /* ---------- section ---------- */
+  section { margin-top: 56px; }
+  .sec-head { display: flex; align-items: baseline; margin-bottom: 18px; }
+  .sec-head .no {
+    font-size: 30px; font-weight: 700; color: var(--pink-deep); margin-right: 14px;
+  }
+  .sec-head h2 { font-size: 22px; letter-spacing: 3px; }
+  .sec-head .cap { font-size: 10px; color: var(--ink2); letter-spacing: 2px; margin-left: auto; }
+  .card {
+    background: var(--paper); border: 2px dashed var(--ink);
+    padding: 26px 28px; box-shadow: 0 10px 24px rgba(111,185,154,.22);
+  }
+  .card + .card { margin-top: 16px; }
+  .card h3 { font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
+  .card h3 .tag {
+    display: inline-block; background: var(--mint); color: var(--ink);
+    font-size: 10px; letter-spacing: 1px; padding: 2px 10px; border-radius: 999px;
+    border: 1.5px solid var(--ink); margin-right: 8px; vertical-align: 2px;
+  }
+  .card p, .card li { font-size: 13.5px; color: var(--ink2); }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+  .card b { color: var(--ink); }
+  .k { color: var(--pink-deep); font-weight: 700; }
+
+  /* ---------- grid ---------- */
+  .grid2 { display: flex; flex-wrap: wrap; }
+  .grid2 .card { width: calc(50% - 8px); margin-bottom: 0; }
+  .grid2 .card:nth-child(odd) { margin-right: 16px; }
+  .grid2 .card:nth-child(n+3) { margin-top: 16px; }
+
+  /* ---------- timeline ---------- */
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; border-left: 2px dashed var(--ink); }
+  .tl .node { position: relative; margin-bottom: 18px; }
+  .tl .node::before {
+    content: ""; position: absolute; left: -26px; top: 7px;
+    width: 12px; height: 12px; background: var(--pink-deep);
+    border: 2px solid var(--ink); border-radius: 50%;
+  }
+  .tl .node .t { font-size: 12px; letter-spacing: 1px; }
+  .tl .node .t b { background: var(--mint); padding: 1px 8px; border-radius: 3px; border: 1px solid var(--ink); margin-right: 8px; font-size: 11px; }
+  .tl .node p { font-size: 13px; color: var(--ink2); }
+
+  /* ---------- decision table ---------- */
+  table { width: 100%; border-collapse: collapse; background: var(--paper); }
+  th, td { border: 1.6px dashed var(--ink); padding: 10px 14px; font-size: 13px; text-align: left; vertical-align: top; }
+  th { background: var(--mint); letter-spacing: 2px; font-size: 12px; }
+  td { color: var(--ink2); }
+  td b { color: var(--ink); }
+
+  /* ---------- metric band ---------- */
+  .band {
+    background: var(--ink); color: var(--paper);
+    padding: 28px 30px; display: flex; flex-wrap: wrap;
+    box-shadow: 0 10px 24px rgba(35,39,45,.25);
+  }
+  .band .bm { flex: 1 1 150px; margin: 6px 12px; }
+  .band .bm .n { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .band .bm .n em { font-style: normal; color: var(--pink-deep); }
+  .band .bm .l { font-size: 10px; letter-spacing: 3px; color: rgba(253,253,251,.65); margin-top: 2px; }
+
+  /* ---------- reflect ---------- */
+  .reflect .card p { margin-bottom: 8px; }
+
+  .divider { text-align: center; font-size: 11px; letter-spacing: 4px; color: var(--ink2); margin-top: 60px; }
+  footer { text-align: center; font-size: 11px; color: var(--ink2); letter-spacing: 2px; margin-top: 24px; }
+  footer b { color: var(--pink-deep); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="pill">✦ PORTFOLIO · 2026</span>
+    <h1>ASCII<span class="cur">_</span></h1>
+    <div class="sub"><span class="br">[</span> 贴纸生成器 · 产品全流程案例 <span class="br">]</span></div>
+    <p class="cap">// 一款小红书官方小工具的 0 → 1 独立交付</p>
+    <div class="meta">
+      <div class="m"><span class="lb">角色 ROLE</span><b>独立产品人</b><br>定义 / 设计 / 开发 / 上架</div>
+      <div class="m"><span class="lb">平台 PLATFORM</span><b>小红书创服</b><br>App 内嵌 H5 容器</div>
+      <div class="m"><span class="lb">周期 TIMELINE</span><b>2026.11 至今</b><br>首周内完成上架</div>
+      <div class="m"><span class="lb">结果 RESULT</span><b><em style="color:var(--pink-deep)">500+</em> 使用</b><br>上线两周 · 审计 0 warning</div>
+    </div>
+    <a class="try-btn" href="https://www.xiaohongshu.com/discovery/item/6b0cdfff0000000026013ef0?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABw9GWROSuMo8LyS2QJuOg-5wVBlK70ldRXBHMQYROrPk=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">↗ 体验工具</a>
+  </div>
+
+  <!-- ================= 01 背景 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>背景与机会</h2>
+      <span class="cap">// INSIGHT</span>
+    </div>
+    <div class="card">
+      <p><b>需求侧</b>：ASCII 艺术风格素材是站内笔记的高频装饰元素，但用户没有零门槛的生产工具——现有路径需要跳转第三方网页转换、手动抠图、再导回手机，<b>链路长、导出效果不可控</b>。</p>
+      <p style="margin-top:8px"><b>供给侧</b>：小红书创服平台提供了官方小工具容器（App 内嵌 H5），保存到相册、文件、存储这些原生能力都有，也有流量入口，很适合做这类轻工具。</p>
+      <p style="margin-top:8px"><b>机会定义</b>：思路很简单，做一个<b>站内</b>的 ASCII 贴纸生成器——上传图片或输入文字，一键生成、直接保存发帖，不用再在几个网页之间来回倒腾。</p>
+    </div>
+  </section>
+
+  <!-- ================= 02 产品定义 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>产品定义与 MVP 收敛</h2>
+      <span class="cap">// DEFINE</span>
+    </div>
+    <div class="card">
+      <h3><span class="tag">核心价值</span>所见即所得的贴纸产出</h3>
+      <p>第一版做完后发现一个绕不开的问题：<b>预览能选深色/浅色底，导出的 PNG 却始终是透明的</b>，白字贴到浅色笔记里就直接看不见了，等于贴纸白做。所以这条按 <span class="k">P0 bug</span> 处理，也定下了后面所有功能的一条底线：<b>保存出来的图必须和预览一致</b>。</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="tag">P0</span>导出正确性</h3>
+        <ul>
+          <li>导出背景：跟随预览 / 透明 / 白 / 黑</li>
+          <li>清晰度倍率 1x/2x/3x，上限 4096px 防爆内存</li>
+          <li>滑块旁实时显示导出的像素尺寸，调参数时能直接看到结果</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">P0</span>双模式与可玩性</h3>
+        <ul>
+          <li>图片模式：亮度矩阵采样 → 字符栅格映射</li>
+          <li>文字模式：多行 slogan 贴纸、按行居中排布</li>
+          <li>6 种字符风格：经典 / 方块 / 01 / 密集 / 点阵 / 自定义单字符</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">P1</span>使用摩擦</h3>
+        <ul>
+          <li>参数 localStorage / 容器 Storage 双写持久化</li>
+          <li>一键重置；拍照入口；长图自动预警</li>
+          <li>保存链路互锁 + toast 反馈，杜绝重复点击</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">主动裁剪</span>范围控制</h3>
+        <ul>
+          <li>容器新增 share / 赞赏 / 定位等 API，<b>与核心场景无关，全部不接</b></li>
+          <li>理由很简单：MVP 阶段先把"生成→保存"这条主流程做扎实，其他能力以后再说</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 版本演进 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>版本演进</h2>
+      <span class="cap">// 13 ITERATIONS · 2 WEEKS</span>
+    </div>
+    <div class="card tl">
+      <div class="node">
+        <div class="t"><b>v1</b>MVP 上线内部</div>
+        <p>图片/文字双模式、密度/字号/透明度/颜色/反色五参数，保存走容器相册 API。</p>
+      </div>
+      <div class="node">
+        <div class="t"><b>v2</b>9 项改进一次落地</div>
+        <p>设计 token 体系建立；修复导出与预览不一致（P0）；新增清晰度倍率、6 种字符风格、参数持久化、重置、toast 反馈。</p>
+      </div>
+      <div class="node">
+        <div class="t"><b>v3–v8</b>视觉敲定「粉彩手账」</div>
+        <p>先出了 4 版风格让用户挑，再照着参考图反复对齐，从水墨纸品改到粉彩洗底，前后 10 多轮，每轮都截图确认才往下走。</p>
+      </div>
+      <div class="node">
+        <div class="t"><b>v9–v12</b>交互打磨</div>
+        <p>面板字段按操作动线重排；自定义字符输入框按需唤起；修复 CSS 优先级导致的显隐失效；ASCII hello 装饰横幅按参考图逐字符还原。</p>
+      </div>
+      <div class="node">
+        <div class="t"><b>v13</b>合规整改与上架</div>
+        <p>按官方容器规范完成 6 项整改，审计 0 warning，打包上架创服平台，进入真实用户验证。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 关键决策 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>关键决策</h2>
+      <span class="cap">// TRADE-OFFS</span>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden">
+      <table>
+        <tr><th style="width:22%">决策</th><th style="width:26%">约束</th><th>方案与代价</th></tr>
+        <tr>
+          <td><b>视觉迭代方法</b></td>
+          <td>审美这事儿很主观，来回改成本高</td>
+          <td>把参考图拆成<b>可核对的特征清单</b>（配色 / 字阶 / 装饰 / 阴影四项），每轮原型都截图确认再进开发。<b>代价</b>：前期多花 3 轮原型时间，换来的是开发阶段视觉基本没返工。</td>
+        </tr>
+        <tr>
+          <td><b>导出优先于功能堆叠</b></td>
+          <td>清晰度提升 1x→3x 需离屏重绘，低端机有内存风险</td>
+          <td>预览固定用 1x 保证操作流畅，保存时才按倍率重新画一遍，并设 4096px 上限防止内存爆掉。<b>代价</b>：导出这块逻辑复杂了些，换来的是存下来就能直接发帖。</td>
+        </tr>
+        <tr>
+          <td><b>兼容基线取 Chrome 61</b></td>
+          <td>容器里的 WebView 版本不齐，新 CSS 特性可能悄悄失效</td>
+          <td>Flex gap / conic-gradient / backdrop-filter 都做了两层：先给老版本一个能用的兜底，再检测支持情况做增强。<b>代价</b>：CSS 多了约 30% 的代码，换来低端安卓也能正常用。</td>
+        </tr>
+        <tr>
+          <td><b>持久化双写策略</b></td>
+          <td>容器 Storage（9.46+）和 localStorage 并存，老版本没有容器 API</td>
+          <td>优先用容器 Storage，没有就用 localStorage 兜底，启动时异步补拉。<b>代价</b>：要处理异步时序，换来新旧版本行为一致。</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 05 结果 ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="no">05</span>
+      <h2>上线与结果</h2>
+      <span class="cap">// SHIPPING</span>
+    </div>
+    <div class="band">
+      <div class="bm"><div class="n"><em>500+</em></div><div class="l">上线两周累计使用</div></div>
+      <div class="bm"><div class="n">13</div><div class="l">功能迭代版本</div></div>
+      <div class="bm"><div class="n">10+</div><div class="l">视觉原型轮次</div></div>
+      <div class="bm"><div class="n"><em>0</em></div><div class="l">官方审计 warning</div></div>
+      <div class="bm"><div class="n">6</div><div class="l">字符风格 / 6 项合规整改</div></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <p><b>交付物</b>：容器合规的 H5 小工具（样式、逻辑、兼容层、横幅自适应四个模块）、两版迭代过的视觉原型、设计变量规范、审计通过的发布包。没做投放，这 500+ 都是平台自然流量。</p>
+      <p style="margin-top:10px"><b>体验入口</b>：<a class="inline-link" href="https://www.xiaohongshu.com/discovery/item/6b0cdfff0000000026013ef0?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABw9GWROSuMo8LyS2QJuOg-5wVBlK70ldRXBHMQYROrPk=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">体验工具 ↗</a></p>
+    </div>
+  </section>
+
+  <p class="divider">· · ─── ✦ ─── · ·</p>
+  <footer>ASCII_STICKER · 独立产品案例 <b>✦</b> 2026</footer>
+
+</div>
+</body>
+</html>

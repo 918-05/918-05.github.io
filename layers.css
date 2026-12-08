@@ -1,0 +1,68 @@
+/* ==========================================================================
+ *  Archive Layers UI · 图层面板
+ *   paper / ink / pink 语言，沿用剪贴簿视觉；仅编辑态可显示。
+ * ========================================================================== */
+#layerPanel{
+  display:none; position:fixed; left:14px; top:74px; z-index:8400;
+  width:280px; max-height:calc(100vh - 96px);
+  flex-direction:column; overflow:hidden;
+  background:#fffdf8; border:2px solid var(--ink,#2b2b2b); border-radius:14px;
+  box-shadow:6px 8px 0 rgba(43,43,43,.2);
+  font-family:var(--sans,system-ui,sans-serif); color:var(--ink,#2b2b2b);
+}
+body.editing #layerPanel:not([hidden]){ display:flex; }
+.lp-head{
+  display:flex; align-items:center; gap:8px; padding:10px 12px;
+  border-bottom:1.5px solid rgba(43,43,43,.15); background:var(--sticky,#ffe9a8);
+}
+.lp-head b{ font-size:14px; }
+.lp-count{ margin-left:auto; font-family:var(--mono,monospace); font-size:10px; color:#8a6a2f; }
+.lp-close{ border:0; background:none; cursor:pointer; font-size:20px; line-height:1; color:#555; padding:0 2px; }
+.lp-tools{ display:flex; gap:5px; padding:9px 10px 0; }
+.lp-tools-2{ padding-top:6px; }
+.lp-tools button{
+  flex:1; padding:6px 4px; border:1.5px solid rgba(43,43,43,.32); border-radius:7px;
+  background:#fff; cursor:pointer; font-size:11px; font-family:inherit; color:var(--ink,#2b2b2b);
+}
+.lp-tools button:hover{ background:#c2185b; border-color:#c2185b; color:#fff; }
+.lp-tree{ flex:1; min-height:80px; overflow:auto; padding:8px 6px 10px; }
+.lp-empty{ padding:22px 10px; text-align:center; color:#aaa; font-size:12px; }
+.lp-row{
+  display:flex; align-items:center; gap:5px; min-height:26px; padding-right:6px;
+  border-radius:6px; cursor:pointer; user-select:none; font-size:12px;
+}
+.lp-row:hover{ background:rgba(194,24,91,.06); }
+.lp-row.sel{ background:rgba(194,24,91,.13); outline:1px solid #c2185b; }
+.lp-row.is-group{ font-weight:700; }
+.lp-row.is-hidden .lp-name{ opacity:.42; text-decoration:line-through; }
+.lp-caret{ width:12px; flex:none; text-align:center; color:#888; font-size:10px; cursor:pointer; }
+.lp-caret.collapsed{ transform:rotate(-90deg); }
+.lp-caret.ph{ cursor:default; }
+.lp-eye{ width:20px; flex:none; border:0; background:none; cursor:pointer; font-size:12px; padding:0; filter:grayscale(.15); }
+.lp-name{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lp-badge{
+  flex:none; font-family:var(--mono,monospace); font-size:9px; padding:1px 5px;
+  border-radius:100px; background:#c2185b; color:#fff;
+}
+.lp-input{
+  width:100%; box-sizing:border-box; padding:2px 5px; border:1.5px solid #c2185b;
+  border-radius:5px; font-size:11px; font-family:inherit; background:#fff;
+}
+.lp-foot{
+  padding:8px 12px; border-top:1px dashed rgba(43,43,43,.18);
+  font-size:10.5px; color:#999; background:#faf7f0;
+}
+.ed-layer-toggle.on{ background:#c2185b; border-color:#c2185b; color:#fff; }
+/* 窄屏下两个面板并排，避免图层面板被属性面板完全遮住 */
+@media (max-width:900px){
+  #layerPanel{ left:8px; top:74px; bottom:auto; width:min(232px,38vw); max-height:calc(100vh - 96px); }
+  body.editing .prop-panel{
+    left:auto; right:8px; top:74px; bottom:auto;
+    width:min(258px,42vw); max-height:calc(100vh - 96px);
+  }
+}
+@media (max-width:560px){
+  #layerPanel{ width:46vw; }
+  body.editing .prop-panel{ width:46vw; }
+  .ed-tip{ display:none; }
+}

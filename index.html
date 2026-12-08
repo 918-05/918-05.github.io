@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="张欣瑜的个人作品集档案 · 设计、数据与 AI 应用" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>张欣瑜 · 个人档案 The Archive</title>
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261208b" />
+  <link rel="stylesheet" href="editor.css?v=20261208b" />
+  <link rel="stylesheet" href="layers.css?v=20261208b" />
+</head>
+<body>
+
+  <!-- 内联 SVG 图标库 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3M21 14v6a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1h6"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- 顶部条：品牌 + 面包屑导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button">
+        <svg class="icon"><use href="#i-folder"/></svg>
+        <span data-site="brandMark">STUDIO NOTES</span>
+      </button>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="导航路径">
+        <button class="crumb crumb-home" data-go="home">首页</button>
+        <span class="crumb-sep">/</span>
+        <span class="crumb crumb-current" id="crumbCurrent">全部文件夹</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 视图一：首页文件夹墙 ===================== -->
+    <section class="view view-home active" id="viewHome">
+      <div class="canvas">
+        <div class="part-label" data-site="partLabel"></div>
+        <div class="home-head">
+          <h1 class="home-title" data-site="homeTitle"></h1>
+          <p class="home-subtitle" data-site="homeSubtitle"></p>
+        </div>
+        <p class="home-hint">
+          <svg class="icon"><use href="#i-arrow-right"/></svg>
+          <span data-site="hint"></span>
+        </p>
+        <div class="folder-wall" id="folderWall"></div>
+        <div class="credit" data-site="credit"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 视图二：分类展示页 ===================== -->
+    <section class="view view-detail" id="viewDetail" aria-hidden="true">
+      <div class="canvas">
+        <div class="detail-head">
+          <button class="back-btn" id="backBtn" type="button">
+            <svg class="icon"><use href="#i-arrow-left"/></svg> 返回文件夹
+          </button>
+          <div class="detail-title-wrap">
+            <span class="detail-index" id="detailIndex"></span>
+            <div>
+              <h1 class="detail-title" id="detailTitle"></h1>
+              <p class="detail-subtitle" id="detailSubtitle"></p>
+            </div>
+          </div>
+          <span class="detail-count" id="detailCount"></span>
+        </div>
+        <!-- 双栏杂志风：左侧项目索引，右侧项目详情 -->
+        <div class="mag" id="itemGrid">
+          <aside class="mag-side">
+            <div class="mag-side-top">
+              <span class="mag-kicker">INDEX · 项目索引</span>
+              <span class="mag-total" id="magTotal"></span>
+            </div>
+            <nav class="mag-index" id="magIndex" aria-label="项目导航"></nav>
+            <p class="mag-side-foot">点击条目，右侧即时切换详情 →</p>
+          </aside>
+          <section class="mag-stage">
+            <div class="mag-stage-top">
+              <span class="mag-kicker" id="magSection">FEATURE · 项目详情</span>
+              <span class="mag-folio" id="magFolio"></span>
+            </div>
+            <article class="mag-paper" id="magPaper"></article>
+          </section>
+        </div>
+        <div class="detail-foot">
+          <button class="back-btn back-bottom" id="backBtnBottom" type="button">
+            <svg class="icon"><use href="#i-arrow-left"/></svg> 返回全部文件夹
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="data.js?v=20261208b"></script>
+  <script src="images-data.js?v=20261208b"></script>
+  <script src="app.js?v=20261208b"></script>
+  <script src="editor.js?v=20261208b"></script>
+  <script src="fit.js?v=20261208b"></script>
+  <script src="layers.js?v=20261208b"></script>
+  <script src="cloud.js?v=20261208b"></script>
+</body>
+</html>
